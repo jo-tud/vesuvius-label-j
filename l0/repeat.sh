@@ -4,11 +4,11 @@
 #
 #   bash l0/repeat.sh
 #
-# The two large files are on the Hugging Face model page https://huggingface.co/j6sp5r/vesuvius-label-j
+# The two large files are on the Hugging Face model page https://huggingface.co/jo-tud/vesuvius-label-j
 # (fetched from .../resolve/main/<file>). To use a copy you already have, point the script at the folder that holds
 # both .tar files (or at another URL; the file name is appended):
 #
-#   export LABELJ_ASSETS=/path/to/folder       (default: https://huggingface.co/j6sp5r/vesuvius-label-j/resolve/main)
+#   export LABELJ_ASSETS=/path/to/folder       (default: https://huggingface.co/jo-tud/vesuvius-label-j/resolve/main)
 #
 # 0. fetches label-j-1667-l0-weights.tar (90 MB) and label-j-1667-l0-stored.tar (1.4 GB) into data/ (skipped if
 #    present) and checks both against l0/archives.sha256;
@@ -19,7 +19,7 @@
 # CPU: about 4 min for 2; 3 takes a few minutes on one GPU, longer on CPU. Python: requirements.txt.
 set -euo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-export LABELJ_ASSETS=${LABELJ_ASSETS:-https://huggingface.co/j6sp5r/vesuvius-label-j/resolve/main}
+export LABELJ_ASSETS=${LABELJ_ASSETS:-https://huggingface.co/jo-tud/vesuvius-label-j/resolve/main}
 PY=${PY:-python}
 export LABELJ_DATA=$ROOT/data
 fail() { echo "repeat: FAIL ($1)"; exit 1; }

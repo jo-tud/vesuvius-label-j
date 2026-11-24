@@ -78,7 +78,7 @@ def load_rules(code):
     """Import VES-2321's modules after checking every pinned file."""
     code = Path(code).resolve()
     bad = {k: sha(code / k) for k, v in PINS.items() if sha(code / k) != v}
-    assert not bad, f'VES-2321 code differs from the pins ({PINS_COMMIT}): {bad}'
+    assert not bad, f'the pherc1667 code in --code differs from the pins ({PINS_COMMIT}): {bad}'
     sys.path.insert(0, str(code))
     import common as C          # noqa: E402
     import score as S           # noqa: E402
@@ -696,7 +696,7 @@ def dryrun(C, S, SH):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--code', required=True, help="VES-2321's experiment directory at the pinned commit")
+    ap.add_argument('--code', required=True, help="the pherc1667/ folder (its files must match the pins)")
     ap.add_argument('--dryrun', action='store_true')
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()

@@ -139,9 +139,9 @@ New files: `l0/repeat.sh`, `l0/check_weights.py`, `l0/weights.json`, `l0/assets.
 `l0/net_paths.txt`,
 `l0/figure/site_figure.py` (+ its PNG and JSON).
 
-### Large files (not in git): Hugging Face model page https://huggingface.co/j6sp5r/vesuvius-label-j
+### Large files (not in git): Hugging Face model page https://huggingface.co/jo-tud/vesuvius-label-j
 
-`l0/repeat.sh` fetches them from `https://huggingface.co/j6sp5r/vesuvius-label-j/resolve/main/<file>` (or from the folder in `LABELJ_ASSETS`) and checks
+`l0/repeat.sh` fetches them from `https://huggingface.co/jo-tud/vesuvius-label-j/resolve/main/<file>` (or from the folder in `LABELJ_ASSETS`) and checks
 the sha256 below (`l0/archives.sha256`) before it unpacks them.
 
 | asset | bytes | sha256 | holds |

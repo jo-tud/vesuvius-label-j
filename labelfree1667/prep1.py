@@ -554,7 +554,7 @@ def sites(limit=None):
     for s in old_sites():
         w, cl, k, r0_, c0_ = s['key']
         f = d / 'S' / f'{w}_{cl}_{k:03d}.npy'
-        assert f.exists(), f'PC-S: S missing for old site {f.name} (R9 VES-2384 note 2: all 480 must have S)'
+        assert f.exists(), f'PC-S: S missing for old site {f.name} (all 480 must have S)'
         v = box_S(np.load(f), r0_, c0_, s['rr'], s['cc'])
         s_old[f'{w}_{cl}_{k:03d}'] = v
         (pos if cl == 'label' else neg).append(v)

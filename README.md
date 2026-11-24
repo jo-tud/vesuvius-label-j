@@ -111,7 +111,7 @@ spots, ink AUC separates ink from no-ink spots (chance 0.5).
   (24 000 steps) about 4.2 h, the held-out read of one segment about 0.6 h.
 
 **Weights.** 13 nets (6 label J, 7 label D), 5.9 MB each, in `label-j-1667-l0-weights.tar` on the Hugging Face
-model page https://huggingface.co/j6sp5r/vesuvius-label-j (with a model card, `weights/MODEL_CARD.md`); `l0/weights.json` lists each file's sha256, held-out segment, label, seed,
+model page https://huggingface.co/jo-tud/vesuvius-label-j (with a model card, `weights/MODEL_CARD.md`); `l0/weights.json` lists each file's sha256, held-out segment, label, seed,
 steps and fit. Licence CC BY-NC 4.0 (trained on CC BY-NC 4.0 labels); the code is MIT.
 
 **Repeat the stored result (one command, from a fresh clone).**
@@ -121,16 +121,17 @@ bash l0/repeat.sh
 ```
 
 It downloads the weights (90 MB) and the stored level-0 outputs (1.4 GB: the scored net outputs, per-spot arrays
-and 20 stored CT tiles) from `https://huggingface.co/j6sp5r/vesuvius-label-j/resolve/main/<file>`, checks the sha256 of both files (`l0/archives.sha256`) and
+and 20 stored CT tiles) from `https://huggingface.co/jo-tud/vesuvius-label-j/resolve/main/<file>`, checks the sha256 of both files (`l0/archives.sha256`) and
 of the 116 files inside them (`l0/assets.sha256`), reruns the two unchanged scorers (`l0/f567/step2/score_s2.py`,
 `l0/f606/score3663.py`) and requires their `results.json` to be byte-equal to the committed ones, then reruns every
 released net on its four stored CT tiles and compares with the outputs stored at training (tolerance 5e-3). From a
 fresh clone this took 6 minutes with one GPU (largest weight difference 4.9e-4); without a GPU the weight step runs
-on the CPU and takes longer. It reads no new place. If you already have the two `.tar` files, point the script at
-the folder that holds them instead of downloading:
+on the CPU: 50 minutes in all on 12 threads, with a memory peak of 14.0 GB (allow 16 GB of RAM). It reads no new
+place. If you already have the two `.tar` files, point the script at the folder that holds them instead of
+downloading:
 
 ```
-export LABELJ_ASSETS=/path/to/folder   # default: https://huggingface.co/j6sp5r/vesuvius-label-j/resolve/main
+export LABELJ_ASSETS=/path/to/folder   # default: https://huggingface.co/jo-tud/vesuvius-label-j/resolve/main
 bash l0/repeat.sh
 ```
 
@@ -143,6 +144,11 @@ fit bars; `f545/` the J reads of w028 and w029; `f567/` J against D (step 1: w02
 `unit.sh <fold> J|D|R` runs one stage); `f606/` the equal-step and second-seed D nets. Paths are environment
 variables with defaults under `data/` (`LABELJ_DATA`, and `VES2578_RUN` / `VES3416_OUT` / … per study, as in the
 scripts). The full test took 25.5 GPU-hours for the four step-2 segments.
+What it needs: 54.5 GB of GPU memory per level-0 training run (`l0/f485/step1/pilot_fit.json`), about 30 GB of local
+disk for the 288 training blocks (`run_prep.sh`), and the S3 reads (the CT levels 0 and 2 are stored as uncompressed
+128³ chunks of 2 MiB; nothing is cached between reads): 208 GB for the block prep (`prep.py`), 373 GB for each
+inference pass over the 1 920 spot tiles, 75 GB for the spot profiles, 22 GB for the hecate level-2 tiles, plus 0.46
+GB of level-0 meshes and 3.6 MB of labels. Together these reads touch 124 187 distinct stored chunks (260 GB).
 
 ## Data it reads
 
@@ -211,6 +217,7 @@ Every path is an environment variable with a default under `./data/`:
 ## Reproduce one held-out segment on one GPU (PHerc. 1667, w028)
 
 ```
+export CPU_PY=${CPU_PY:-python} GPU_PY=${GPU_PY:-python}   # interpreters the steps call (see Settings)
 python pherc1667/fetch_meshes.py           # 6 published meshes -> data/pherc1667_meshes
 python pherc1667/prep_data.py              # level-2 meshes and labels -> data/pherc1667
 cd pherc1667
@@ -310,7 +317,7 @@ Code: MIT, see `LICENSE`. The CT scans, meshes and ink labels the code reads are
 CC BY-NC 4.0 and are not part of this repository (the w028 release asset carries crops of them under the same
 terms); hecate and ink_canonical_2um are fetched from their Hugging Face pages under their own terms.
 
-The 2.4 µm weights (`label-j-1667-l0-weights.tar` on https://huggingface.co/j6sp5r/vesuvius-label-j) are released under **CC BY-NC 4.0**: they were
+The 2.4 µm weights (`label-j-1667-l0-weights.tar` on https://huggingface.co/jo-tud/vesuvius-label-j) are released under **CC BY-NC 4.0**: they were
 trained from scratch (no pre-trained model) on the CC BY-NC 4.0 labels and CT above. The stored level-0 outputs
 (`label-j-1667-l0-stored.tar`) carry crops of the CT and hecate's outputs at the scored spots under the same terms
 (hecate: MIT). Licence and source of every input: `THIRD_PARTY.md` and `PROVENANCE.md`.

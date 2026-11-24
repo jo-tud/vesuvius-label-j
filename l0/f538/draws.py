@@ -1,7 +1,7 @@
 """VES-3199 (F-538): the fixed 64-patch fit draws, shared by check_draws.py (CPU, before any score) and score.py (GPU).
 
-A fit draw is exactly the fit check of F-485 / F-526 (`../2026-11-04-ves2890-label-j-l0-a3s0/train_a3.py:97` fit_auc
-== `../f485/step1/train.py:242-247`): frng = default_rng(22410), T.batch(frng, D, centres,
+A fit draw is exactly the fit check of F-485 / F-526 (the study's train_a3.py fit_auc, not in this
+repository, == `../f485/step1/train.py:242-247`): frng = default_rng(22410), T.batch(frng, D, centres,
 ARMS['S'], N_FIT = 64), offset-0 window (z0 = JIT), shell planes, centres = argwhere(D['sup']) of the kept blocks.
 Sets (`kept` = blocks whose segment is not the fold; `all6` = every block, train.data()):
   all6  -> P0's own fit patches (F-485 train.py)
@@ -17,9 +17,12 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / '2026-11-04-ves2890-label-j-l0-a3s0'))
-import train_a3 as A  # noqa: E402,F401
-from train_a3 import C, T, TF  # noqa: E402
+STEP1 = HERE.parent / 'f485' / 'step1'           # the modules train_a3.py imported (common, train, train_fold)
+sys.path.insert(0, str(STEP1))
+sys.path.insert(0, str(STEP1 / 'heldout'))
+import common as C  # noqa: E402
+import train as T  # noqa: E402
+import train_fold as TF  # noqa: E402
 
 FRNG_SEED = 22410
 SETS = ('all6', 'w029', 'w028')

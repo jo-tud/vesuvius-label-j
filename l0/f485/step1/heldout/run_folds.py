@@ -16,8 +16,8 @@ Attempt 2 (VES-2741 grant, patch 128, 54.5 GB VRAM per run), changes against the
 - budget guard 58 GPU-h over attempt 2's training (P1 and the fold runs; P0 was paid under VES-2644) plus the
   inference reserve, kept across units in DATA/heldout/run_log.jsonl (wall seconds of every finished run). A fold is
   started only if used + 1.1 x the longest run x its runs left + the inference reserve of every started fold and of
-  this one stays within --budget-h; P1 likewise with its one run. A refusal stops the runner (BUDGET STOP: ask the
-  Chief of staff, VES-2741 term 1); folds not started are NOT-RUN;
+  this one stays within --budget-h; P1 likewise with its one run. A refusal stops the runner (BUDGET STOP: raise
+  --budget-h to go on; the study's budget was VES-2741 term 1); folds not started are NOT-RUN;
 - unit cap (VES-2741 term 4, one unit <= 6 h): a run starts only if the unit's elapsed time + 1.1 x the longest run
   stays within --unit-h; otherwise the unit ends with "UNIT CAP" and the next unit resumes (finished runs are skipped).
 
@@ -89,7 +89,7 @@ def main():
         if not ok:
             stop = 'budget'
             print(f'BUDGET STOP: {name} {f or ""} not started: used {used:.0f} s + {need:.0f} s + inference '
-                  f'{res:.0f} s > {a.budget_h} h. Ask the Chief of staff (VES-2741).', flush=True)
+                  f'{res:.0f} s > {a.budget_h} h. Raise --budget-h to run it.', flush=True)
             break
         if time.time() - T0 + MARGIN * longest > a.unit_h * 3600:
             stop = 'unit_cap'

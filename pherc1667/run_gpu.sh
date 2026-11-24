@@ -1,5 +1,5 @@
 #!/bin/bash
-# VES-2321 GPU (gpu1 via vc-heavy-jobs), only after the R9 passes: known-artefact control P0, P1 on all six segments,
+# GPU run on one card: known-artefact control P0, P1 on all six segments,
 # then the six held-out folds (J0, J1, D0, D1 each, 4 parallel processes), budget guard 3.0 h.
 set -euo pipefail
 cd "$(dirname "$0")"

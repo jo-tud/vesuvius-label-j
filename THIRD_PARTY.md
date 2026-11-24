@@ -30,7 +30,7 @@ SOFTWARE.
 The w028 release asset (see `PROVENANCE.md`) holds stored outputs of hecate (https://huggingface.co/scrollprize/hecate,
 MIT licence) at the scored points; no hecate weights or code are in it.
 
-## 2.4 µm release (`l0/`, weights and stored outputs on https://huggingface.co/j6sp5r/vesuvius-label-j): inputs and their licences
+## 2.4 µm release (`l0/`, weights and stored outputs on https://huggingface.co/jo-tud/vesuvius-label-j): inputs and their licences
 
 Checked 2026-11-13. No input forbids the release; the non-commercial term of the data carries over to the weights
 and the stored outputs.
